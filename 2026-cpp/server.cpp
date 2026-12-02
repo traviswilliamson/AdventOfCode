@@ -4,7 +4,6 @@
 #include <filesystem>
 #include <fstream>
 
-
 serverResponse server::fetchData(unsigned short day) {
     std::filesystem::path inputPath = "input/" + std::to_string(day) + ".txt";
     if (!std::filesystem::exists(inputPath)) {
@@ -16,9 +15,8 @@ serverResponse server::fetchData(unsigned short day) {
         std::string cookie;
         std::getline(cookieFile, cookie);
 
-        // TODO: 2026
         cpr::Response r = cpr::Get(
-            cpr::Url{"https://adventofcode.com/2025/day/" + std::to_string(day) + "/input"},
+            cpr::Url{"https://adventofcode.com/2026/day/" + std::to_string(day) + "/input"},
             cpr::Header{{"cookie", cookie},
                         {"User-Agent", "Travis Williamson: "
                                        "https://github.com/traviswilliamson/AdventOfCode"}});

@@ -10,6 +10,18 @@ add_executable(AdventOfCode)
 
 target_sources(AdventOfCode PRIVATE
   main.cpp
-  server.cpp)
+  server.cpp
+  days/1.cpp
+  days/2.cpp
+  days/3.cpp
+  days/4.cpp
+  days/5.cpp
+  days/6.cpp
+  days/7.cpp
+  days/8.cpp
+  days/9.cpp
+  days/10.cpp
+  days/11.cpp
+  days/12.cpp)
 
 target_link_libraries(AdventOfCode PRIVATE cpr::cpr)
