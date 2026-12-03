@@ -15,7 +15,7 @@ std::unordered_map<char, int_fast8_t> map {
     { 'v', 5 }
 };
 
-void day2::first(std::string &data) {
+std::string day2::first(std::string &data) {
     int_fast8_t current = 0;
     int_fast16_t dist = 0;
     for ( short v : data
@@ -30,10 +30,10 @@ void day2::first(std::string &data) {
             current = v;
         }
     }
-    console::logSuccess(std::to_string(dist));
+    return std::to_string(dist);
 }
 
-void day2::second(std::string &data) {
+std::string day2::second(std::string &data) {
     // Naive first pass
     // std::unordered_map<char, int_fast16_t> counts;
     // for ( char c : data | std::views::filter([](char c) { return std::isalpha(c); })) {
@@ -46,5 +46,5 @@ void day2::second(std::string &data) {
 
     // Smarter second pass
     // Windows machine, assume \n\r at the end
-    console::logSuccess(std::to_string((data.size() - 2) * 6 - 5));
+    return std::to_string((data.size() - 2) * 6 - 5);
 }

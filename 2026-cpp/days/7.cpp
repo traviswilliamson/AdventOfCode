@@ -1,9 +1,11 @@
 #include "7.hpp"
 
-void day7::first(std::string &data) {
+std::string day7::first(std::string &data) {
     // TODO
+    return "";
 }
 
-void day7::second(std::string &data) {
+std::string day7::second(std::string &data) {
     // TODO
+    return "";
 }

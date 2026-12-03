@@ -8,7 +8,7 @@
 #include <unordered_map>
 #include "../console.hpp"
 
-void day1::first(std::string &data) {
+std::string day1::first(std::string &data) {
     std::unordered_map<short, short> map;
     for (const auto& val : data
         | std::views::split('\n')
@@ -28,10 +28,10 @@ void day1::first(std::string &data) {
         map, vec, std::ranges::greater{},
         &decltype(map)::value_type::second, &std::pair<short, short>::second);
 
-    console::logSuccess(std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value()));
+    return std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value());
 }
 
-void day1::second(std::string &data) {
+std::string day1::second(std::string &data) {
     std::unordered_map<short, short> map;
     for (const auto& val : data
         | std::views::split('\n')
@@ -51,5 +51,5 @@ void day1::second(std::string &data) {
         map, vec, std::ranges::less{},
         &decltype(map)::value_type::second, &std::pair<short, short>::second);
 
-    console::logSuccess(std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value()));
+    return std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value());
 }

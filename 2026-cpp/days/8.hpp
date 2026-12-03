@@ -2,6 +2,6 @@
 #include <string>
 
 struct day8 {
-    static void first(std::string& data);
-    static void second(std::string& data);
+    static std::string first(std::string& data);
+    static std::string second(std::string& data);
 };

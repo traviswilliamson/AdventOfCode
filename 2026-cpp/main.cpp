@@ -26,46 +26,26 @@ int main() {
         return -1;
     }
 
-    Timer timer; // On exit, will print elapsed time
-    switch(day.day) {
-        case 1:
-            day.partOne ? day1::first(res.data) : day1::second(res.data);
-            break;
-        case 2:
-            day.partOne ? day2::first(res.data) : day2::second(res.data);
-            break;
-        case 3:
-            day.partOne ? day3::first(res.data) : day3::second(res.data);
-            break;
-        case 4:
-            day.partOne ? day4::first(res.data) : day4::second(res.data);
-            break;
-        case 5:
-            day.partOne ? day5::first(res.data) : day5::second(res.data);
-            break;
-        case 6:
-            day.partOne ? day6::first(res.data) : day6::second(res.data);
-            break;
-        case 7:
-            day.partOne ? day7::first(res.data) : day7::second(res.data);
-            break;
-        case 8:
-            day.partOne ? day8::first(res.data) : day8::second(res.data);
-            break;
-        case 9:
-            day.partOne ? day9::first(res.data) : day9::second(res.data);
-            break;
-        case 10:
-            day.partOne ? day10::first(res.data) : day10::second(res.data);
-            break;
-        case 11:
-            day.partOne ? day11::first(res.data) : day11::second(res.data);
-            break;
-        case 12:
-            day.partOne ? day12::first(res.data) : day12::second(res.data);
-            break;
-        default:
-            console::logErrorWithHighlight("Invalid day ", std::to_string(day.day), "");
-            return -1;
-    }
+    std::string result = [&]() -> std::string
+    {
+        Timer timer; // On exit, will print elapsed time
+        switch(day.day) {
+            case 1: return day.partOne ? day1::first(res.data) : day1::second(res.data);
+            case 2: return day.partOne ? day2::first(res.data) : day2::second(res.data);
+            case 3: return day.partOne ? day3::first(res.data) : day3::second(res.data);
+            case 4: return day.partOne ? day4::first(res.data) : day4::second(res.data);
+            case 5: return day.partOne ? day5::first(res.data) : day5::second(res.data);
+            case 6: return day.partOne ? day6::first(res.data) : day6::second(res.data);
+            case 7: return day.partOne ? day7::first(res.data) : day7::second(res.data);
+            case 8: return day.partOne ? day8::first(res.data) : day8::second(res.data);
+            case 9: return day.partOne ? day9::first(res.data) : day9::second(res.data);
+            case 10: return day.partOne ? day10::first(res.data) : day10::second(res.data);
+            case 11: return day.partOne ? day11::first(res.data) : day11::second(res.data);
+            case 12: return day.partOne ? day12::first(res.data) : day12::second(res.data);
+            default:
+                console::logErrorWithHighlight("Invalid day ", std::to_string(day.day), "");
+                exit(-1);
+        }
+    }();
+    console::logSuccess(result);
 }
