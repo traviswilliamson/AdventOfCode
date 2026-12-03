@@ -28,7 +28,7 @@ void day1::first(std::string &data) {
         map, vec, std::ranges::greater{},
         &decltype(map)::value_type::second, &std::pair<short, short>::second);
 
-    console::logInfo(std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value()));
+    console::logSuccess(std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value()));
 }
 
 void day1::second(std::string &data) {
@@ -51,5 +51,5 @@ void day1::second(std::string &data) {
         map, vec, std::ranges::less{},
         &decltype(map)::value_type::second, &std::pair<short, short>::second);
 
-    console::logInfo(std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value()));
+    console::logSuccess(std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value()));
 }
