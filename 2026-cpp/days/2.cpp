@@ -4,7 +4,6 @@
 #include <string>
 #include <unordered_map>
 #include <ranges>
-#include "../console.hpp"
 
 std::unordered_map<char, int_fast8_t> map {
     { 'r', 0 },
