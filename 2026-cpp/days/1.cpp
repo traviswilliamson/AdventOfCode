@@ -6,9 +6,8 @@
 #include <string_view>
 #include <charconv>
 #include <unordered_map>
-#include "../console.hpp"
 
-std::string day1::first(std::string &data) {
+std::string day1::first(std::string& data) {
     std::unordered_map<short, short> map;
     for (const auto& val : data
         | std::views::split('\n')
@@ -31,7 +30,7 @@ std::string day1::first(std::string &data) {
     return std::to_string(std::ranges::fold_left_first(vec | std::views::transform(&std::pair<short, short>::first), std::multiplies<>{}).value());
 }
 
-std::string day1::second(std::string &data) {
+std::string day1::second(std::string& data) {
     std::unordered_map<short, short> map;
     for (const auto& val : data
         | std::views::split('\n')

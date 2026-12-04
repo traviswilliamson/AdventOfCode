@@ -1,12 +1,12 @@
 #include "3.hpp"
 #include <string>
 
-std::string day3::first(std::string &data) {
+std::string day3::first(std::string& data) {
     unsigned short row = 0;
     unsigned short column = 0;
     unsigned int tree_squares = 0;
     bool trees[150][150] = {};
-    for (char& c : data) {
+    for (const char& c : data) {
         switch (c) {
             case '\n': // New row
                 row++;
@@ -35,12 +35,12 @@ std::string day3::first(std::string &data) {
     return std::to_string(tree_squares);
 }
 
-std::string day3::second(std::string &data) {
+std::string day3::second(std::string& data) {
     unsigned short row = 0;
     unsigned short column = 0;
     unsigned int tree_squares = 0;
     bool trees[150][150] = {};
-    for (char& c : data) {
+    for (const char& c : data) {
         switch (c) {
             case '\n': // New row
                 row++;
