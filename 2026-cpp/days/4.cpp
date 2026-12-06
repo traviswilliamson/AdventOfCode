@@ -1,8 +1,6 @@
 #include "4.hpp"
 #include <cstddef>
-#include <ranges>
 #include <string>
-#include "../console.hpp"
 
 std::string day4::first(std::string& data) {
     std::string_view data_view = data;
