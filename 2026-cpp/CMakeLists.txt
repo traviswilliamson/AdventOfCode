@@ -25,3 +25,5 @@ target_sources(AdventOfCode PRIVATE
   days/12.cpp)
 
 target_link_libraries(AdventOfCode PRIVATE cpr::cpr)
+
+target_compile_options(AdventOfCode PRIVATE -fconstexpr-steps=5000000)
