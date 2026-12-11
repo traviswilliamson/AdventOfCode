@@ -93,6 +93,7 @@ std::string day7::first(std::string& data) {
 }
 
 std::string day7::second(std::string& data) {
+    // TODO: Make system of equations, Gaussian reduce
     std::unordered_map<std::string_view, field> terms;
     terms.reserve(INPUT_SIZE);
 
@@ -100,7 +101,7 @@ std::string day7::second(std::string& data) {
 
     // Parse input
     std::string_view data_view = data;
-     while(!data_view.empty()) {
+    while(!data_view.empty()) {
         auto line_end = data_view.find('\n');
         auto line = data_view.substr(0, line_end - 1); // Handle \r, accursed Windows
         data_view.remove_prefix(line_end + 1);
